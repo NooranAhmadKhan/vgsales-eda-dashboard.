@@ -18,7 +18,7 @@ st.set_page_config(page_title="Video Game Sales EDA Dashboard", layout="wide")
 
 @st.cache_data
 def load_data():
-    df = pd.read_csv("Data/vgsales.csv")
+    df = pd.read_csv("vgsales.csv")
     df["Publisher"] = df["Publisher"].fillna("Unknown")
     df = df.dropna(subset=["Year"]).copy()
     df["Year"] = df["Year"].astype(int)
